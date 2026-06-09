@@ -1085,7 +1085,7 @@ class NRNReader:
             self._on_tag = callback
             self._on_inventory_end = None
             antenna_mask = self.build_antenna_mask(antenna_mask)
-            self.logger.info(" Starting inventory with antenna mask:", antenna_mask)
+            self.logger.info(" Starting inventory with antenna mask: %s", antenna_mask)
             payload = self.build_epc_read_payload(antenna_mask, continuous=True)
             frame = self.build_frame(mid=MID.READ_EPC_TAG, payload=payload, rs485=self.rs485)
 
@@ -1712,7 +1712,7 @@ class NRNReader:
                 start_word=start_word,
                 timeout=timeout,
             )
-            self.logger.info("Write EPC result:", result)
+            self.logger.info("Write EPC result: %s", result)
 
             # Optional verification
             if verify and result.get("success"):

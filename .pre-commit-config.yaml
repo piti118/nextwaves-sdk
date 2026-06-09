@@ -21,26 +21,26 @@ repos:
     hooks:
       - id: go-fmt
         name: go fmt
-        entry: bash -lc 'cd sdk/nation/go && test -z "$(gofmt -l .)"'
+        entry: sh -c 'cd sdk/nation/go && test -z "$(gofmt -l .)"'
         language: system
         pass_filenames: false
       - id: go-vet
         name: go vet
-        entry: bash -lc 'cd sdk/nation/go && go vet ./...'
+        entry: sh -c 'cd sdk/nation/go && go vet ./...'
         language: system
         pass_filenames: false
       - id: cargo-fmt
         name: cargo fmt
-        entry: bash -lc 'cd sdk/nation/rust && cargo fmt --all -- --check'
+        entry: sh -c 'cd sdk/nation/rust && cargo fmt --all -- --check'
         language: system
         pass_filenames: false
       - id: clang-format
         name: clang-format
-        entry: bash -lc 'cd sdk/nation/cpp && PATH=/opt/homebrew/opt/llvm/bin:$PATH clang-format --dry-run --Werror nrn.cpp nrn.hpp tests/test_nrn.cpp'
+        entry: sh -c 'cd sdk/nation/cpp && PATH=/opt/homebrew/opt/llvm/bin:$PATH clang-format --dry-run --Werror nrn.cpp nrn.hpp tests/test_nrn.cpp'
         language: system
         pass_filenames: false
       - id: prettier
         name: prettier
-        entry: bash -lc 'cd sdk/nation/webserial && npx prettier --check .'
+        entry: sh -c 'cd sdk/nation/webserial && npx prettier --check .'
         language: system
         pass_filenames: false
